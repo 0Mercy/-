@@ -1,0 +1,513 @@
+万隆社区文化活动管理系统 - 需求文档
+1. 系统概述
+1.1 项目背景
+万隆社区文化活动管理系统旨在为社区提供一个高效、便捷的文化活动管理平台，实现活动发布、报名、签到、评价等全流程数字化管理，提升社区文化建设水平和居民参与度。
+
+1.2 系统目标
+实现社区文化活动的全生命周期管理
+提供便捷的活动报名和参与渠道
+建立活动数据统计和分析体系
+提升社区管理效率和居民满意度
+打造橙色主题的现代化、友好的用户界面
+2. 用户角色定义
+2.1 系统管理员
+权限：系统最高权限，管理所有功能模块
+职责：
+用户管理（添加、删除、修改用户信息）
+角色权限管理
+系统配置和维护
+数据统计和导出
+系统日志查看
+2.2 活动组织者/管理员
+权限：活动管理权限
+职责：
+发布和管理文化活动
+审核活动报名
+活动签到管理
+查看活动数据统计
+处理活动评价和反馈
+2.3 社区居民/普通用户
+权限：基本用户权限
+职责：
+浏览活动信息
+在线报名活动
+参加活动签到
+活动评价和反馈
+查看个人活动记录
+3. 功能需求
+3.1 用户管理模块
+3.1.1 用户注册与登录
+注册功能
+
+手机号/邮箱注册
+验证码验证
+基本信息填写（姓名、性别、年龄、联系方式）
+实名认证（可选）
+登录功能
+
+账号密码登录
+手机验证码登录
+记住密码功能
+JWT Token认证
+3.1.2 个人中心
+个人信息查看和编辑
+头像上传
+密码修改
+我的活动（已报名、已参加、历史记录）
+我的评价
+消息通知中心
+3.1.3 用户管理（管理员）
+用户列表查看
+用户信息编辑
+用户状态管理（启用/禁用）
+用户角色分配
+批量导入用户
+3.2 活动管理模块
+3.2.1 活动发布
+基本信息
+
+活动名称
+活动分类（文艺演出、体育运动、知识讲座、手工制作、志愿服务等）
+活动封面图片
+活动详情（富文本编辑器）
+活动地点
+活动时间（开始时间、结束时间）
+报名设置
+
+报名开始/结束时间
+参与人数限制
+是否需要审核
+报名费用（免费/收费）
+报名条件（年龄、性别等限制）
+其他设置
+
+活动状态（草稿、已发布、进行中、已结束、已取消）
+是否置顶
+是否推荐
+标签设置
+3.2.2 活动列表与搜索
+列表展示
+
+卡片式展示
+分页加载
+活动状态标识
+报名人数显示
+搜索筛选
+
+关键词搜索
+分类筛选
+时间范围筛选
+活动状态筛选
+排序功能（时间、热度、推荐）
+3.2.3 活动详情
+活动完整信息展示
+活动图片轮播
+报名按钮（根据状态动态显示）
+已报名人数和剩余名额
+活动评价列表
+活动地点地图展示（可选）
+分享功能
+3.2.4 活动管理（组织者）
+活动列表（我创建的活动）
+活动编辑/删除
+活动状态变更
+报名人员管理
+查看报名列表
+审核报名（如需审核）
+导出报名名单
+活动数据统计
+3.3 活动报名模块
+3.3.1 在线报名
+活动报名表单
+报名信息填写
+报名协议确认
+报名成功提示
+报名通知（短信/站内消息）
+3.3.2 报名管理
+我的报名记录
+取消报名（在允许时间内）
+报名状态查看（待审核、已通过、已拒绝）
+报名凭证（二维码）
+3.3.3 报名审核（组织者）
+待审核列表
+审核通过/拒绝
+批量审核
+审核原因填写
+3.4 签到管理模块
+3.4.1 签到方式
+二维码签到
+手动签到（管理员）
+位置签到（可选）
+3.4.2 签到记录
+签到时间记录
+签到状态（已签到、未签到、迟到）
+签到统计
+3.4.3 签到管理（组织者）
+生成活动签到二维码
+查看签到记录
+手动补签
+导出签到数据
+3.5 评价反馈模块
+3.5.1 活动评价
+评分功能（5星评分）
+文字评价
+图片上传（可选）
+匿名评价选项
+3.5.2 评价展示
+活动详情页显示评价
+评价排序（时间、点赞数）
+评价点赞功能
+3.5.3 评价管理（组织者）
+查看所有评价
+回复评价
+删除不当评价
+3.6 消息通知模块
+3.6.1 系统通知
+活动发布通知
+报名审核结果通知
+活动开始提醒
+活动变更通知
+评价回复通知
+3.6.2 通知方式
+站内消息
+短信通知（重要消息）
+邮件通知（可选）
+3.6.3 消息中心
+未读消息提醒
+消息列表
+消息已读/未读状态
+消息删除
+3.7 数据统计模块
+3.7.1 活动统计
+活动总数统计
+活动分类统计
+活动参与人数统计
+活动评分统计
+活动趋势分析（图表展示）
+3.7.2 用户统计
+用户总数
+活跃用户统计
+用户参与活动次数排行
+用户年龄/性别分布
+3.7.3 报表导出
+活动报名名单导出（Excel）
+签到记录导出
+统计数据导出
+自定义报表
+3.8 系统设置模块
+3.8.1 基础配置
+社区信息设置
+LOGO设置
+系统通知设置
+活动分类管理
+标签管理
+3.8.2 权限管理
+角色管理
+权限分配
+菜单权限控制
+3.8.3 系统日志
+操作日志记录
+登录日志
+异常日志
+日志查询和导出
+4. 非功能需求
+4.1 性能要求
+响应时间：页面加载时间 < 2秒
+并发支持：支持500+用户同时在线
+数据库性能：查询响应时间 < 500ms
+接口响应：API响应时间 < 300ms
+4.2 安全要求
+数据加密：敏感数据加密存储（密码使用BCrypt）
+接口安全：JWT Token认证，接口防重放攻击
+SQL注入防护：使用参数化查询
+XSS防护：前端输入过滤和转义
+HTTPS：生产环境使用HTTPS协议
+权限控制：基于角色的访问控制（RBAC）
+4.3 可用性要求
+系统可用性：99%以上
+数据备份：每日自动备份
+日志记录：完整的操作日志
+异常处理：友好的错误提示
+4.4 兼容性要求
+浏览器兼容：Chrome 90+、Firefox 88+、Edge 90+、Safari 14+
+移动端适配：响应式设计，支持手机和平板
+分辨率：支持1920×1080、1366×768等主流分辨率
+4.5 可维护性
+代码规范：遵循Java和Vue编码规范
+注释完整：关键代码添加注释
+模块化设计：前后端模块化开发
+版本控制：使用Git进行版本管理
+5. 技术架构
+5.1 总体架构
+采用前后端分离架构：
+
+前端：独立的Vue应用，通过HTTP/HTTPS与后端API通信
+后端：Spring Boot提供RESTful API服务
+数据库：MySQL存储业务数据
+缓存：Redis缓存热点数据和Token
+HTTP/HTTPS
+用户浏览器
+Nginx反向代理
+Vue前端应用
+Spring Boot后端
+MySQL数据库
+Redis缓存
+文件存储OSS
+6. 后端技术栈
+6.1 核心框架
+Spring boot 2.7.x
+Spring Boot Starter Web：Web应用开发
+Spring Boot Starter Data JPA：数据持久化
+Spring Boot Starter Security：安全认证
+Spring Boot Starter Validation：数据校验
+Spring Boot Starter Cache：缓存支持
+6.2 数据库相关
+MySQL 8.0：主数据库
+MyBatis-Plus 3.5.x：持久层框架（或使用JPA）
+Druid 1.2.x：数据库连接池
+Redis 6.x：缓存和Session管理
+6.3 安全认证
+Spring Security：安全框架
+JWT (jjwt 0.11.x)：Token认证
+BCrypt：密码加密
+6.4 工具类库
+Lombok：简化实体类代码
+Hutool 5.8.x：Java工具类库
+FastJSON 2.x 或 Jackson：JSON处理
+Apache POI 5.x：Excel导入导出
+EasyExcel 3.x：更简单的Excel处理
+6.5 文件上传
+本地存储 或 阿里云OSS/腾讯云COS：图片和文件存储
+6.6 其他
+Swagger 3.x (Springdoc)：API文档
+SLF4J + Logback：日志框架
+Spring Task 或 Quartz：定时任务
+6.7 后端项目结构
+com.wanlong.community
+├── config/          # 配置类（Security、Redis、Swagger等）
+├── controller/      # 控制器层（RESTful API）
+├── service/         # 服务层（业务逻辑）
+│   └── impl/       # 服务实现类
+├── mapper/          # 数据访问层（MyBatis Mapper）
+├── entity/          # 实体类（对应数据库表）
+├── dto/             # 数据传输对象
+├── vo/              # 视图对象（返回给前端）
+├── common/          # 公共类
+│   ├── constant/   # 常量定义
+│   ├── enums/      # 枚举类
+│   ├── exception/  # 自定义异常
+│   └── result/     # 统一返回结果
+├── utils/           # 工具类
+├── filter/          # 过滤器
+├── interceptor/     # 拦截器
+└── aspect/          # AOP切面
+7. 前端技术栈
+7.1 核心框架
+Vue 3.x：前端框架
+Vue Router 4.x：路由管理
+Pinia 或 Vuex 4.x：状态管理
+Vite 4.x：构建工具
+7.2 UI组件库
+Element Plus：主要UI组件库
+使用橙色主题定制
+提供丰富的表单、表格、对话框等组件
+7.3 网络请求
+Axios 1.x：HTTP客户端
+请求/响应拦截器
+统一错误处理
+JWT Token自动添加
+7.4 工具库
+Day.js：日期时间处理
+Echarts 5.x：数据可视化图表
+Vue-QRCode 或 qrcodejs2：二维码生成
+NProgress：页面加载进度条
+js-cookie：Cookie操作
+7.5 其他
+富文本编辑器：Quill 或 WangEditor
+图片预览：Vue-photo-preview
+文件上传：Element Plus Upload组件
+地图：高德地图 或 百度地图（如需要）
+7.6 前端项目结构
+src/
+├── api/              # API接口定义
+│   ├── user.js
+│   ├── activity.js
+│   └── ...
+├── assets/           # 静态资源
+│   ├── images/
+│   ├── styles/
+│   └── fonts/
+├── components/       # 公共组件
+│   ├── Layout/      # 布局组件
+│   ├── Common/      # 通用组件
+│   └── Activity/    # 活动相关组件
+├── views/            # 页面视图
+│   ├── Login/
+│   ├── Home/
+│   ├── Activity/
+│   ├── User/
+│   └── Admin/
+├── router/           # 路由配置
+│   └── index.js
+├── store/            # 状态管理
+│   ├── modules/
+│   └── index.js
+├── utils/            # 工具函数
+│   ├── request.js   # axios封装
+│   ├── auth.js      # 认证相关
+│   └── validate.js  # 表单验证
+├── config/           # 配置文件
+├── App.vue
+└── main.js
+7.7 设计规范 - 橙色主题
+7.7.1 配色方案
+/* 主色调 - 橙色系 */
+--primary-color: #FF9800;        /* 主橙色 */
+--primary-light: #FFB74D;        /* 浅橙色 */
+--primary-dark: #F57C00;         /* 深橙色 */
+--primary-gradient: linear-gradient(135deg, #FF9800 0%, #FF6F00 100%);
+/* 辅助色 - 白色系 */
+--white: #FFFFFF;
+--white-soft: #FAFAFA;
+--white-gray: #F5F5F5;
+/* 文字颜色 */
+--text-primary: #333333;
+--text-secondary: #666666;
+--text-placeholder: #999999;
+/* 边框和分割线 */
+--border-color: #E0E0E0;
+--divider-color: #EEEEEE;
+/* 功能色 */
+--success-color: #4CAF50;
+--warning-color: #FFC107;
+--error-color: #F44336;
+--info-color: #2196F3;
+7.7.2 组件主题定制
+按钮：主按钮使用橙色，次要按钮使用白色带橙色边框
+导航栏：橙色渐变背景，白色文字
+卡片：白色背景，橙色强调元素（如标签、状态）
+表单：橙色聚焦边框
+图标：橙色强调，灰色默认
+7.7.3 页面布局
+响应式设计：移动优先，支持PC、平板、手机
+导航栏：顶部橙色渐变导航，包含LOGO、菜单、用户信息
+侧边栏（管理后台）：白色背景，橙色选中状态
+内容区域：白色卡片式布局，间距合理
+底部：浅灰色背景，版权信息
+8. 数据库设计要点
+8.1 主要数据表
+用户表 (user)
+id, username, password, real_name, phone, email, gender, age, avatar
+role_id (关联角色表), status, create_time, update_time
+角色表 (role)
+id, role_name, role_key, status, create_time
+权限表 (permission)
+id, permission_name, permission_key, type, create_time
+角色权限关联表 (role_permission)
+id, role_id, permission_id
+活动表 (activity)
+id, title, category_id, cover_image, content, location, start_time, end_time
+registration_start, registration_end, max_participants, need_audit, fee
+status, is_top, is_recommend, creator_id, create_time, update_time
+活动分类表 (category)
+id, category_name, sort, create_time
+报名表 (registration)
+id, activity_id, user_id, registration_info, status, audit_reason
+registration_time, audit_time
+签到表 (checkin)
+id, activity_id, user_id, checkin_time, checkin_type, status
+评价表 (evaluation)
+id, activity_id, user_id, rating, content, images, is_anonymous
+likes, create_time
+消息通知表 (notification)
+id, user_id, type, title, content, is_read, create_time
+系统配置表 (system_config)
+id, config_key, config_value, description, create_time
+操作日志表 (operation_log)
+id, user_id, module, operation, method, params, ip, create_time
+9. 接口设计规范
+9.1 RESTful API规范
+GET：获取资源
+POST：创建资源
+PUT：更新资源（完整更新）
+PATCH：更新资源（部分更新）
+DELETE：删除资源
+9.2 URL命名规范
+/api/v1/users           # 用户相关
+/api/v1/activities      # 活动相关
+/api/v1/registrations   # 报名相关
+/api/v1/checkins        # 签到相关
+/api/v1/evaluations     # 评价相关
+/api/v1/notifications   # 通知相关
+9.3 统一返回格式
+{
+  "code": 200,
+  "message": "success",
+  "data": {},
+  "timestamp": 1703494542000
+}
+9.4 错误码定义
+200：成功
+400：请求参数错误
+401：未认证
+403：无权限
+404：资源不存在
+500：服务器错误
+10. 开发流程建议
+10.1 第一阶段：基础搭建（1-2天）
+后端：Spring Boot项目初始化、配置、数据库设计
+前端：Vue项目初始化、路由配置、UI框架集成、主题定制
+10.2 第二阶段：核心功能（5-7天）
+用户管理模块（注册、登录、个人中心）
+活动管理模块（发布、列表、详情）
+报名管理模块
+签到管理模块
+10.3 第三阶段：扩展功能（3-4天）
+评价反馈模块
+消息通知模块
+数据统计模块
+系统设置模块
+10.4 第四阶段：测试优化（2-3天）
+功能测试
+性能优化
+安全加固
+部署上线
+11. 部署方案
+11.1 开发环境
+后端：IDEA + JDK 8/11 + Maven + MySQL + Redis
+前端：VSCode + Node.js 16+ + npm/pnpm
+11.2 生产环境
+服务器：Linux (CentOS 7/Ubuntu 20.04)
+Web服务器：Nginx（反向代理、静态资源）
+应用服务器：Tomcat（内嵌在Spring Boot）或独立部署
+数据库：MySQL 8.0
+缓存：Redis 6.x
+11.3 部署架构
+用户 → Nginx → Vue前端静态文件
+              → Spring Boot后端（8080端口）
+                  → MySQL
+                  → Redis
+12. 后续扩展功能（可选）
+12.1 移动端应用
+开发微信小程序版本
+开发独立APP（React Native/Flutter）
+12.2 高级功能
+活动直播功能
+在线支付集成
+积分系统
+活动推荐算法（基于用户兴趣）
+社交分享（微信、QQ、微博）
+12.3 数据分析
+用户行为分析
+活动效果评估
+数据大屏展示
+13. 总结
+本需求文档详细描述了万隆社区文化活动管理系统的功能需求、技术架构和实现方案。系统采用Spring Boot + Vue的前后端分离架构，使用橙色和白色作为主要配色，涵盖了用户管理、活动管理、报名签到、评价反馈、消息通知、数据统计等核心功能模块。
+
+IMPORTANT
+
+本文档作为项目的需求蓝图，后续开发过程中可根据实际情况进行调整和优化。建议在正式开发前与相关人员进行需求评审，确保需求理解一致。
+
+TIP
+
+建议采用敏捷开发模式，按功能模块逐步迭代，先实现核心功能，再逐步完善扩展功能。

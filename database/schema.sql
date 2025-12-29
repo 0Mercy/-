@@ -1,0 +1,207 @@
+-- 万隆社区文化活动管理系统数据库
+-- 数据库创建脚本
+
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS wanlong_community DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE wanlong_community;
+
+-- 1. 用户表
+CREATE TABLE `user` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `username` VARCHAR(50) NOT NULL COMMENT '用户名',
+  `password` VARCHAR(100) NOT NULL COMMENT '密码（加密）',
+  `real_name` VARCHAR(50) COMMENT '真实姓名',
+  `phone` VARCHAR(20) COMMENT '手机号',
+  `email` VARCHAR(100) COMMENT '邮箱',
+  `gender` TINYINT COMMENT '性别：0-女 1-男',
+  `age` INT COMMENT '年龄',
+  `avatar` VARCHAR(255) COMMENT '头像URL',
+  `nickname` VARCHAR(50) COMMENT '昵称',
+  `role_id` BIGINT COMMENT '角色ID',
+  `status` TINYINT DEFAULT 1 COMMENT '状态：0-禁用 1-启用',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_username` (`username`),
+  UNIQUE KEY `uk_phone` (`phone`),
+  KEY `idx_role_id` (`role_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 2. 角色表
+CREATE TABLE `role` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+  `role_name` VARCHAR(50) NOT NULL COMMENT '角色名称',
+  `role_key` VARCHAR(50) NOT NULL COMMENT '角色标识',
+  `status` TINYINT DEFAULT 1 COMMENT '状态：0-禁用 1-启用',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_role_key` (`role_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='角色表';
+
+-- 3. 权限表
+CREATE TABLE `permission` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '权限ID',
+  `permission_name` VARCHAR(50) NOT NULL COMMENT '权限名称',
+  `permission_key` VARCHAR(100) NOT NULL COMMENT '权限标识',
+  `type` VARCHAR(20) COMMENT '权限类型',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_permission_key` (`permission_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='权限表';
+
+-- 4. 角色权限关联表
+CREATE TABLE `role_permission` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `role_id` BIGINT NOT NULL COMMENT '角色ID',
+  `permission_id` BIGINT NOT NULL COMMENT '权限ID',
+  PRIMARY KEY (`id`),
+  KEY `idx_role_id` (`role_id`),
+  KEY `idx_permission_id` (`permission_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='角色权限关联表';
+
+-- 5. 活动分类表
+CREATE TABLE `category` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '分类ID',
+  `category_name` VARCHAR(50) NOT NULL COMMENT '分类名称',
+  `sort` INT DEFAULT 0 COMMENT '排序',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='活动分类表';
+
+-- 6. 活动表
+CREATE TABLE `activity` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '活动ID',
+  `title` VARCHAR(200) NOT NULL COMMENT '活动标题',
+  `category_id` BIGINT COMMENT '分类ID',
+  `cover_image` VARCHAR(255) COMMENT '封面图片',
+  `content` TEXT COMMENT '活动详情',
+  `location` VARCHAR(200) COMMENT '活动地点',
+  `start_time` DATETIME COMMENT '开始时间',
+  `end_time` DATETIME COMMENT '结束时间',
+  `registration_start` DATETIME COMMENT '报名开始时间',
+  `registration_end` DATETIME COMMENT '报名结束时间',
+  `max_participants` INT COMMENT '最大参与人数',
+  `need_audit` TINYINT DEFAULT 0 COMMENT '是否需要审核：0-否 1-是',
+  `fee` DECIMAL(10,2) DEFAULT 0.00 COMMENT '费用',
+  `status` VARCHAR(20) DEFAULT 'DRAFT' COMMENT '状态：DRAFT-草稿 PUBLISHED-已发布 ONGOING-进行中 COMPLETED-已结束 CANCELLED-已取消',
+  `is_top` TINYINT DEFAULT 0 COMMENT '是否置顶：0-否 1-是',
+  `is_recommend` TINYINT DEFAULT 0 COMMENT '是否推荐：0-否 1-是',
+  `tags` VARCHAR(200) COMMENT '标签（逗号分隔）',
+  `creator_id` BIGINT COMMENT '创建者ID',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_category_id` (`category_id`),
+  KEY `idx_creator_id` (`creator_id`),
+  KEY `idx_status` (`status`),
+  KEY `idx_start_time` (`start_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='活动表';
+
+-- 7. 报名表
+CREATE TABLE `registration` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '报名ID',
+  `activity_id` BIGINT NOT NULL COMMENT '活动ID',
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `registration_info` VARCHAR(500) COMMENT '报名信息',
+  `status` VARCHAR(20) DEFAULT 'PENDING' COMMENT '状态：PENDING-待审核 APPROVED-已通过 REJECTED-已拒绝 CANCELLED-已取消',
+  `audit_reason` VARCHAR(200) COMMENT '审核原因',
+  `qr_code` VARCHAR(255) COMMENT '报名二维码',
+  `registration_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '报名时间',
+  `audit_time` DATETIME COMMENT '审核时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_activity_id` (`activity_id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='报名表';
+
+-- 8. 签到表
+CREATE TABLE `checkin` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '签到ID',
+  `activity_id` BIGINT NOT NULL COMMENT '活动ID',
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `checkin_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '签到时间',
+  `checkin_type` VARCHAR(20) COMMENT '签到类型：QR_CODE-二维码 MANUAL-手动',
+  `status` VARCHAR(20) COMMENT '状态：NORMAL-正常 LATE-迟到',
+  PRIMARY KEY (`id`),
+  KEY `idx_activity_id` (`activity_id`),
+  KEY `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='签到表';
+
+-- 9. 评价表
+CREATE TABLE `evaluation` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '评价ID',
+  `activity_id` BIGINT NOT NULL COMMENT '活动ID',
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `rating` INT COMMENT '评分（1-5星）',
+  `content` TEXT COMMENT '评价内容',
+  `images` VARCHAR(500) COMMENT '图片（逗号分隔）',
+  `is_anonymous` TINYINT DEFAULT 0 COMMENT '是否匿名：0-否 1-是',
+  `likes` INT DEFAULT 0 COMMENT '点赞数',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_activity_id` (`activity_id`),
+  KEY `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='评价表';
+
+-- 10. 消息通知表
+CREATE TABLE `notification` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '通知ID',
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `type` VARCHAR(50) COMMENT '通知类型',
+  `title` VARCHAR(200) COMMENT '标题',
+  `content` TEXT COMMENT '内容',
+  `is_read` TINYINT DEFAULT 0 COMMENT '是否已读：0-未读 1-已读',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_is_read` (`is_read`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='消息通知表';
+
+-- 11. 系统配置表
+CREATE TABLE `system_config` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '配置ID',
+  `config_key` VARCHAR(100) NOT NULL COMMENT '配置键',
+  `config_value` TEXT COMMENT '配置值',
+  `description` VARCHAR(200) COMMENT '描述',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_config_key` (`config_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统配置表';
+
+-- 12. 操作日志表
+CREATE TABLE `operation_log` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '日志ID',
+  `user_id` BIGINT COMMENT '用户ID',
+  `module` VARCHAR(50) COMMENT '模块',
+  `operation` VARCHAR(100) COMMENT '操作',
+  `method` VARCHAR(200) COMMENT '方法',
+  `params` TEXT COMMENT '参数',
+  `ip` VARCHAR(50) COMMENT 'IP地址',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_create_time` (`create_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志表';
+
+-- 插入初始数据
+
+-- 角色数据
+INSERT INTO `role` (`role_name`, `role_key`) VALUES
+('系统管理员', 'ADMIN'),
+('活动组织者', 'ORGANIZER'),
+('普通用户', 'USER');
+
+-- 活动分类数据
+INSERT INTO `category` (`category_name`, `sort`) VALUES
+('文艺演出', 1),
+('体育运动', 2),
+('知识讲座', 3),
+('手工制作', 4),
+('志愿服务', 5);
+
+-- 默认管理员账号（密码：123456）
+INSERT INTO `user` (`username`, `password`, `real_name`, `phone`, `email`, `role_id`, `status`) VALUES
+('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', '系统管理员', '13800138000', 'admin@wanlong.com', 1, 1);
